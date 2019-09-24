@@ -4,7 +4,7 @@ All navigation in the application is handled by **routers**. A **router** is a s
 
 _For example, if a button will save data to disk and transition to a new view, the viewModel should contain a method that will perform the task of saving the data, and if all went well, then forward the navigation task to the router. The router then forwards the task to the parent module's router._
 
-There are three main advantages to using a routers:
+There are three main advantages to using routers:
 1. They decouple modules from one other, making them easier to isolate, reuse, and test.
 2. They abstract navigation tasks away from data or view classes promoting the single responsibility principle, which makes code easier to read, test, and maintain.
 3. They provide can provide dynamic navigation based on runtime conditions, which makes modules more robust, scaleable and testable.
