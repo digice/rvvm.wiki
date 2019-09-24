@@ -1,6 +1,6 @@
 # Routing #
 
-All navigation in the application is handled by **routers**. A **router** is a simple class that conforms to the protocol `NavigationRouter`, and which encapsulates all of the navigation tasks for a particular module.
+All navigation in the application is handled by **routers**. A **router** is a simple class that conforms to the protocol [`NavigationRouter`](https://github.com/digice/rvvm/blob/master/RVVM/Global/NavigationRouter.swift), and which encapsulates all of the navigation tasks for a particular module.
 
 _For example, if a button will save data to disk and transition to a new view, the viewModel should contain a method that will perform the task of saving the data, and if all went well, then forward the navigation task to the router. The router then forwards the task to the parent module's router._
 
