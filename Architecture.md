@@ -43,9 +43,9 @@ _NOTE: If any additional model layers are required, such as a data layer, a stor
 
 _The dependency graph for a RVVM module is as follows:_
 
-The module router maintains a strong reference to the RootRouter.
-The viewModel maintains a strong reference to the router.
-The viewController maintains a strong reference to the viewModel, and to any subviews that can trigger navigation.
+- The module router maintains a strong reference to the RootRouter.
+- The viewModel maintains a strong reference to the router.
+- The viewController maintains a strong reference to the viewModel, and to any subviews that can trigger navigation.
 
 Any references that don't adhere to this flow should be stored/accessed by defining a protocol and setting the reference as a delegate. For example, the router could store a weak reference to the viewModel if it needs to notify the model of navigation events by declaring the `protocol <#module#>RouterDelegate`. The viewModel would then adopt this protocol.
 
