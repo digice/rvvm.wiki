@@ -19,9 +19,11 @@ The root module (i.e. the main module of the application) contains the instance 
 
 Each module has a router conforming to `NavigationRouter` protocol, which declares the Factory Pattern method to initialize viewControllers with the expected dependencies. This should be a static method with the instance of `RootRouter` passed in. It should have the following signature: 
 
-`static func viewController(
+```
+static func viewController(
     rootRouter: RootRouter
-) -> <#module#>ViewController`
+) -> <#module#>ViewController
+```
 
 The method should create an instance of itself and initialize a viewModel, injecting a router instance as a dependency. i.e.
 
