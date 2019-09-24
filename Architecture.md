@@ -13,11 +13,11 @@ _When designing routers, it is important to take these advantages into considera
 
 ### The RootRouter Instance ###
 
-The root module (i.e. the main module of the application) contains the instance of RootRouter, which is instantiated by the AppDelegate and stays alive as long as the `UIApplication` object is alive. It does not conform to the `NavigationRouter` protocol. If the `RootRouter` is designated to be a singleton, it should never be accessed through the `sharedInstance` property other than in the `AppDelegate`, which should then pass it directly to its submodules routers.
+The root module (i.e. the main module of the application) contains the instance of `RootRouter`, which is instantiated by the `AppDelegate` and stays alive as long as the `UIApplication` object is alive. It does not conform to the `NavigationRouter` protocol. If the `RootRouter` is designated to be a singleton, it should never be accessed through the `sharedInstance` property other than in the `AppDelegate`, which should then pass it directly to its submodules routers.
 
 ### Module Routers ###
 
-Each module has a router conforming to `NavigationRouter` protocol, which declares a factory method to initialize viewControllers with the expected dependencies. This should be a static method with the instance of `RootRouter` passed in. It should have the following signature: 
+Each module has a router conforming to `NavigationRouter` protocol, which declares a factory method to initialize viewControllers with the expected dependencies. As declared by the protocol this is a static method with the instance of `RootRouter` passed in. It should have the following signature: 
 
 ```
 static func viewController(
