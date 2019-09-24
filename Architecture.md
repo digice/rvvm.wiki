@@ -6,8 +6,8 @@ _For example, if a button will save data to disk and transition to a new view, t
 
 There are three main advantages to using routers:
 1. They decouple modules from one other, making them easier to isolate, reuse, and test.
-2. They abstract navigation tasks away from data or view classes promoting the single responsibility principle, which makes code easier to read, test, and maintain.
-3. They provide can provide dynamic navigation based on runtime conditions, which makes modules more robust, scaleable and testable.
+2. They abstract navigation tasks away from other logic, promoting the single responsibility principle, which makes code easier to read, test, and maintain.
+3. They enable dynamic navigation based on runtime conditions, which makes modules more robust, scaleable and testable.
 
 _When designing routers, it is important to take these advantages into consideration_
 
@@ -17,7 +17,7 @@ The root module (i.e. the main module of the application) contains the instance 
 
 ### Module Routers ###
 
-Each module has a router conforming to `NavigationRouter` protocol, which declares a factory method to initialize viewControllers with the expected dependencies. As declared by the protocol this is a static method with the instance of `RootRouter` passed in. It should have the following signature: 
+Each module has a router conforming to the `NavigationRouter` protocol, which declares a factory method to initialize viewControllers with expected dependencies. As declared by the protocol this is a static method with the instance of `RootRouter` passed in. It should have the following signature: 
 
 ```
 static func viewController(
