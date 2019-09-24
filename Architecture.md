@@ -17,7 +17,7 @@ The root module (i.e. the main module of the application) contains the instance 
 
 ### Module Routers ###
 
-Each module has a router conforming to `NavigationRouter` protocol, which declares the Factory Pattern method to initialize viewControllers with the expected dependencies. This should be a static method with the instance of `RootRouter` passed in. It should have the following signature: 
+Each module has a router conforming to `NavigationRouter` protocol, which declares a factory method to initialize viewControllers with the expected dependencies. This should be a static method with the instance of `RootRouter` passed in. It should have the following signature: 
 
 ```
 static func viewController(
@@ -25,21 +25,23 @@ static func viewController(
 ) -> <#module#>ViewController
 ```
 
-The method should create an instance of itself and initialize a viewModel, injecting a router instance as a dependency. i.e.
+- The method should create an instance of itself and initialize a viewModel, injecting a router instance as a dependency. i.e.
 
 `let model = <#module#>ViewModel(router: <#module#>Router(rootRouter: rootRouter))`
 
-NOTE: If any additional model layers are required, such as a data layer, a storage layer and/or a network connection layer, they should be injected here as well.
+_NOTE: If any additional model layers are required, such as a data layer, a storage layer and/or a network connection layer, they should be injected here as well._
 
-The viewController can then be initialized with the viewModel instance, i.e.
+- The viewController can then be initialized with the viewModel instance, i.e.
 
 `let controller = <#module#>ViewController(viewModel: model)`
 
-Finally return the viewController with:
+- Finally return the viewController with:
 
 `return controller`
 
-The dependency graph for a module is as follows:
+### Dependency Graph ###
+
+_The dependency graph for a RVVM module is as follows:_
 
 The module router maintains a strong reference to the RootRouter.
 The viewModel maintains a strong reference to the router.
